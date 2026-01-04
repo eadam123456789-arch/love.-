@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>Locked</title>
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    background:url("bg.jpg") center/cover no-repeat;
+    font-family:Arial;
+    direction:rtl;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+.overlay{
+    background:rgba(255,255,255,0.85);
+    width:90%;
+    max-width:320px;
+    padding:25px;
+    border-radius:25px;
+    text-align:center;
+    box-shadow:0 10px 25px rgba(0,0,0,.2);
+}
+
+.lock{
+    font-size:40px;
+}
+
+h2{
+    color:#ff4f8b;
+    margin:10px 0;
+}
+
+input{
+    width:100%;
+    padding:12px;
+    border-radius:25px;
+    border:2px solid #ffb3cc;
+    text-align:center;
+    font-size:16px;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    margin-top:15px;
+    border:none;
+    border-radius:25px;
+    background:linear-gradient(135deg,#ff4f8b,#ff7aa8);
+    color:white;
+    font-size:18px;
+    cursor:pointer;
+}
+</style>
+</head>
+
+<body onclick="startMusic()">
+
+<audio id="song" loop>
+    <source src="saad.mp3" type="audio/mpeg">
+</audio>
+
+<div class="overlay">
+    <div class="lock">🔒</div>
+    <h2>Enter Password</h2>
+
+    <input type="password" id="pass" placeholder="اكتب الباسورد">
+    <button onclick="check()">فتح</button>
+</div>
+
+<script>
+let musicStarted = false;
+
+// الباسورد الصح
+const correctPassword = "3/27";
+
+function startMusic(){
+    if(!musicStarted){
+        document.getElementById("song").play().catch(()=>{});
+        musicStarted = true;
+    }
+}
+
+function check(){
+    startMusic();
+
+    const pass = document.getElementById("pass").value.trim();
+
+    if(pass === correctPassword){
+        // لو الباسورد صح، يروح للصفحة الثانية
+        window.location.href = "love.html";
+    } 
+    // لو الباسورد غلط: مفيش رسالة ولا حاجة
+}
+</script>
+
+</body>
+</html>
